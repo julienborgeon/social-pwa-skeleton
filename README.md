@@ -51,7 +51,7 @@ Elle peut servir à simuler le comportement d'une application native dans le cad
 
 ```bash
 # 1. Cloner le dépôt
-git clone https://github.com/ton-utilisateur/social-pwa-skeleton.git
+git clone https://github.com/julienborgeon/social-pwa-skeleton.git
 cd social-pwa-skeleton
 
 # 2. Installer les dépendances
