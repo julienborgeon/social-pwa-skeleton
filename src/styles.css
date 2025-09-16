@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "preline/variants.css";
+
+@source "./node_modules/preline/dist/*.js";
+
+@plugin "@tailwindcss/forms";
+
+/* Avoir blink on view change */
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
+/* Aria current link behavior */
+@layer utilities {
+  .aria-\[current\=page\]\:text-zinc-800 {
+    &[aria-current="page"] {
+      color: var(--color-zinc-800);
+      font-weight: 700;
+    }
+  }
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  @apply relative overflow-hidden rounded-xl bg-zinc-200/80;
+}
+
+.skeleton::after {
+  position: absolute;
+  animation: shimmer 1.2s infinite linear;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  background-size: 200% 100%;
+  content: "";
+}
+
+/* Fallback for users preferences */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}
